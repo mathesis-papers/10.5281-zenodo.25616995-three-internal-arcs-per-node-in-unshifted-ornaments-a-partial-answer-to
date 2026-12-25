@@ -1,0 +1,321 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Three internal arcs per node in unshifted ornaments (a partial answer to Aceska, Lort, Ripperger and Wilcher)},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Unshifted weighted sums; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Three internal arcs per node in unshifted ornaments (a partial answer to Aceska, Lort, Ripperger and Wilcher)}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For Question~1.11 of Aceska, Lort, Ripperger and Wilcher
+(arXiv:2611.10196v1, \S1.2, p.~4), we use pairs of directed cycles to
+attain the minimum of $3s$ internal arcs in an unshifted ornament with
+$s$ attachment nodes and $k$ vertices whenever $s\ge5$ and $k\ge8s+2$.
+The base order may vary. For odd $s\ge5$ the cycles have lengths $s$ and $2s$.
+For even $s\ge6$ two pairs suffice already at $k\ge8s$.
+For three nodes the minimum is nine arcs for $k\ge13$.
+\end{abstract}
+
+\section{The question}
+
+For ornaments formed by cycles ($c$-ornaments), Aceska, Lort and Ripperger \cite[\S4, p.~25]{ALR} ask,
+\lq\lq What is the sparsest $s$-node ornament with a total of $k$ vertices?''
+Aceska, Lort, Ripperger and Wilcher \cite[\S1.2, Question~1.11, p.~4]{ALRW}
+drop the requirement that the ornament consist of cycles of a common
+length and ask the following question.
+\begin{quote}
+Given positive integers $s$ and $k$, what is the fewest number of arcs
+an $s$-node ornament with $k$ vertices can have?
+\end{quote}
+For the unshifted weighted sum the answer is $3s$ in the ranges above.
+We count arcs within the ornament, allow isolated vertices and choose
+the base order. The generalized attachments of
+\cite[Definition~4.1 and Proposition~4.2, p.~16]{ALRW} allow several
+joining arcs at one ornament vertex and can leave the ornament edgeless.
+
+The equal-length cycle problems in \cite[Questions~1.9--1.10, p.~4]{ALRW}
+have different constraints. For example, two equal cycles can serve three
+nodes at every even length at least six \cite[Theorem~2.1, p.~7]{ALRW}.
+For results on two nodes and on two cycles with four nodes see
+\cite[Theorem~1]{MZ2} and \cite[Theorem~1]{MZ4}, respectively. For $s$ cycles at $s$ nodes,
+Ma and Zhang \cite[Corollary~4, p.~3]{MZsquare} show that the least
+common length is four.
+Here varying the lengths lets us assign exactly three vertices to each node.
+Two of those vertices have the same weight and their labels sum to the
+label of the third.
+
+\paragraph{Weights and balance.}
+We use finite simple oriented graphs. The weight of a vertex is the
+sum of its in-neighbors' labels minus the sum of its out-neighbors' labels.
+A difference distance magic (DDM) labeling of an $n$-vertex graph
+is a bijection onto $\{1,\ldots,n\}$ giving equal weights everywhere
+\cite[Definitions~1--3, p.~2]{AC}. We allow disconnected graphs
+as in \cite[p.~2]{ALRW}. The common weight is zero
+\cite[Theorem~1, pp.~2--3]{AC}, since each arc's endpoint product
+cancels in the sum of the weights multiplied by the corresponding labels.
+
+Take a base graph $G$ of order $n$ with a DDM labeling and a disjoint
+graph $H$ labeled bijectively by $h$ onto $\{n+1,\ldots,n+k\}$.
+Write $w(u)$ for the weight in $H$ alone. In the unshifted weighted sum
+\cite[Definition~5.2, p.~15]{AA}, we require $|w(u)|\le n$.
+For $w(u)=a>0$ draw an arc from $u$ to base label $a$.
+For $w(u)=-a<0$ draw the reverse arc. Zero weights need no joining arc.
+Thus each vertex of $H$ has weight zero in the union.
+
+The base vertices used are the \emph{attachment nodes}. We call $H$
+an $s$-node ornament when there are $s$ such nodes and the combined
+labeling is DDM \cite[\S1.2, p.~4]{ALR},
+\cite[Definitions~1.4--1.5, p.~2]{ALRW}.
+The change at base label $a$ is the difference of the two sums in
+\begin{equation}\label{balance}
+ \sum_{u:\,w(u)=a}h(u)=\sum_{u:\,w(u)=-a}h(u)
+ \qquad(1\le a\le n).
+\end{equation}
+Hence balance \eqref{balance} is necessary and sufficient. Sufficiency
+is \cite[Theorem~5.3, p.~15]{AA}, also \cite[Theorem~1.7, p.~3]{ALRW}.
+
+\section{The minimum and the construction}
+
+\begin{theorem}\label{main}
+For positive integers $s,k$, every $k$-vertex ornament attached to
+$s$ nodes by an unshifted weighted sum has at least $3s$ internal arcs.
+With the base order free, the minimum is $3s$ in each of the ranges
+\[
+ s=3,\ k\ge13 \qquad\text{or}\qquad
+ s\ge5\text{ odd},\ k\ge8s+2 \qquad\text{or}\qquad
+ s\ge6\text{ even},\ k\ge8s.
+\]
+An edgeless base suffices in every case.
+\end{theorem}
+
+\begin{proof}
+At a used label both sides of \eqref{balance} are positive. If both
+had just one term, two vertices would have the same label. Thus every
+node needs at least three vertices, as in the proof of
+\cite[Corollary~2.9, pp.~11--12]{ALRW}. The sets for different nodes
+are disjoint. Each vertex of nonzero weight has an outgoing arc in $H$,
+since otherwise its weight is zero or at least $n+1$. Counting tails
+gives $3s$. Equivalently, each nonisolated vertex of $H$ has internal
+degree at least two by the argument of \cite[Corollary~5, p.~4]{MZ14},
+so summing degrees gives the same bound.
+
+For attainment take an edgeless base. We specify directed cycles by
+listing their labels in cyclic order. A vertex has weight equal to its
+predecessor's label minus its successor's. We put every unused label from
+$n+1$ to $n+k$ on an isolated vertex. This leaves all balances unchanged.
+
+\smallskip\noindent\emph{Three nodes.}
+For positive integers $a,b,x,y$ with $x\ne y$, put $z=x+y$ and
+$c=a+b+x$. The two cycles and their weights are
+\[
+\begin{array}{c@{\quad}ccc|cccccc}
+ \text{label}& a & a+x & a+z & b & c+y & b+x & c & b+z & c+z\\
+ \text{weight}&y &-z &x & x &-x &y &-y &-z &z .
+\end{array}
+\]
+If $x+y\le n$ and all nine cycle labels are distinct and lie in
+$[n+1,n+k]$, the three nodes $x,y,z$ balance because
+\[
+ (a+z)+b=c+y,\qquad a+(b+x)=c,\qquad (a+x)+(b+z)=c+z.
+\]
+At $n=3$ take $(a,b,x,y)=(4,8,1,2)$, giving $(4,5,7)$ and
+$(8,15,9,13,11,16)$. This is the example in the
+\href{https://github.com/the-omega-institute/trureturing/blob/ee0e026ae35bb899d295677dc4877a47e0188d00/D5/S3/Combinatorics/EdgeLabeling/DDMOGWeightedThreeSites/Threshold.lean\#L613-L618}{three-node threshold theorem}
+(see Section~\ref{formal}).
+
+\smallskip\noindent\emph{Six nodes.}
+Take $n=13$ and use
+$(14,28,6,7)$ and $(15,29,2,8)$. The nodes are $6,7,13$ and $2,8,10$.
+The two sets of cycle labels are
+\[
+ \{14,20,27,28,34,41,48,55,61\},\qquad
+ \{15,17,25,29,31,39,46,54,56\}.
+\]
+The largest labels in the two cases are $3+13$ and $13+48$.
+
+\smallskip\noindent\emph{An odd number of nodes.}
+Let $q=2m+1\ge5$. We first give a construction for $q$ nodes using
+a cyclic list $P_0,\ldots,P_{q-1}$ of distinct integers in $[0,n]$.
+Read all subscripts modulo $q$. We require two properties.
+\begin{enumerate}
+\item The $q$ numbers $|d_i|$, where $d_i=P_{i+1}-P_i$, are distinct.
+\item The $q$ sums $P_i+P_{i+m}$ are distinct.
+\end{enumerate}
+Choose $t$ with $4t\equiv1\pmod q$. For integers $A,B$ to be chosen, set
+\[
+ U_i=A-P_{i+1-t}-P_{i+t},\qquad V_i=B+P_{i+t},\qquad
+ C_i=A+B-P_{i+1}.
+\]
+Follow the $U$ labels in index steps of $t$, forming one $q$-cycle since
+$\gcd(t,q)=1$. Use the $2q$-cycle
+$(V_0,C_0,V_1,C_1,\ldots,V_{q-1},C_{q-1})$.
+The weights at $V_i,C_i$ are $C_{i-1}-C_i=d_i$ and
+$V_i-V_{i+1}=-d_{i+t}$. The choice of step makes the weight at $U_i$
+equal to $d_i$ as well, since
+\[
+ U_{i-t}-U_{i+t}
+ =-P_{i+1-2t}-P_i+P_{i+1}+P_{i+2t}=d_i.
+\]
+Here $1-2t\equiv2t\pmod q$. Now $U_i+V_i=C_{i-t}$, so the three
+labels balance at $|d_i|$ for either sign of $d_i$. Moreover
+$2t-1\equiv m\pmod q$ because doubling both sides gives $-1$
+modulo the odd number $q$. Thus the two subscripts in $U_i$ differ
+by $m$, and the second list property makes the $U_i$ distinct. The $V_i$ and the $C_i$ are each distinct by
+construction.
+
+\smallskip\noindent\emph{Choosing the list.}
+Take $n\ge4m$ with $n-2m\equiv1\pmod3$ and set
+\[
+ P_{2j}=2j\quad(0\le j\le m),\qquad
+ P_{2j+1}=n-j\quad(0\le j<m).
+\]
+The two ranges are disjoint. The successive absolute differences before
+the closing step are $n-3j$ and $n-3j-2$ for $0\le j<m$.
+These are positive and distinct. The closing difference $2m$ lies in
+the missing residue class modulo three.
+
+In each pair of indices $i,i+m$ the ordinary distance between their
+representatives in $[0,2m]$ is $m$ or $m+1$. For indices of the same
+parity only the even distance is possible. As the smaller index increases,
+the sums strictly increase for two even indices and strictly decrease
+for two odd indices. Two even indices give a sum at most $3m$, since
+the larger index is at most $2m$. Two odd indices give a sum at least
+$2n-2m+2>n+2m$.
+
+A mixed pair has indices $2j,2l+1$ at the unique odd distance $D$ in
+$\{m,m+1\}$. Its sum $n+2j-l$ lies between $n-m+1>3m$ and $n+2m$.
+If the even index is smaller, then $l=j+(D-1)/2$ and the sum is
+$n+j-(D-1)/2$, strictly increasing in $j$ and at most $n+m$.
+If the odd index is smaller, then $j=l+(D+1)/2$ and the sum is
+$n+l+D+1$, strictly increasing in $l$ and greater than $n+m$.
+No unordered pair is repeated, since $2m\not\equiv0\pmod q$.
+This proves the second property.
+
+\smallskip\noindent For example, at $q=5$, $n=8$ the list $(0,8,2,7,4)$ gives
+absolute differences $8,6,5,3,4$ and sums $2,15,6,7,12$.
+
+\smallskip\noindent\emph{Fitting all labels.}
+For odd $s\ge5$ set $q=s$ and take the least admissible $n\ge4m$.
+Then $n\le4m+2=2s$. For even $s\ge8$ set $q=s-3$ and take the least
+admissible $n\ge4m+1$. Then $n\le4m+3=2s-5$ and all magnitudes
+are at least four, since $2m\ge4$ and $n-3m+1\ge m+2$.
+
+Put $e=1$ in the odd case and $e=8$ in the even case. Set $B=n+e$
+and $A=4n+e$. The ranges in increasing order are
+\[
+ \begin{array}{c|ccc}
+ &V_i&U_i&C_i\\ \hline
+ \text{range}&[n+e,2n+e]&[2n+e+1,A-1]&[A+e,A+n+e].
+ \end{array}
+\]
+The middle bounds use $1\le P_{i+1-t}+P_{i+t}\le2n-1$.
+For odd $s$ we are done with $k\ge4n+2$.
+
+For even $s$ insert the three-node pair with
+$(a,b,x,y)=(n+4,A+4,1,2)$. Its nine labels fall in three disjoint intervals
+\[
+ [n+4,n+7],\qquad [A+4,A+7],\qquad [A+n+9,A+n+12].
+\]
+These lie before, between or after the ranges above, and the three
+new nodes $1,2,3$ are unused. Thus $k\ge4n+20$ suffices.
+The odd and even bounds are at most $8s+2$ and $8s$, respectively.
+In either case the cycles use exactly $3s$ arcs.
+\end{proof}
+
+\section{Dilations and verification}\label{formal}
+
+One can also obtain $3r$ nodes by dilating the pair $(4,5,7)$,
+$(8,15,9,13,11,16)$. For an integer $r\ge1$ put $A=15r-14$ and
+$B=16r-15$. Multiply the nine labels by $d$ for each integer
+$A\le d\le B$. Weights scale by $d$, so balance persists at $d,2d,3d$.
+For $1\le j\le15$ we have $(j+1)A-jB\ge16A-15B=1$.
+Hence distinct coefficients from $1$ to $16$ give disjoint product
+ranges. Each coefficient gives $r$ different products. Thus $9r$ arcs
+suffice on an edgeless base whenever
+\begin{equation}\label{scale}
+ 3B\le n<4A,\qquad n+k\ge16B.
+\end{equation}
+Taking $n=4A-1$ gives $k\ge196r-183$, since $4A-1-3B=12(r-1)$.
+For $r\ge2$, Theorem~\ref{main} reduces this sufficient order to $24r$
+for even $r$ and $24r+2$ for odd $r$. Determining the first attaining
+order for general $r$ remains a separate question.
+
+The Lean declaration
+\href{https://github.com/the-omega-institute/trureturing/blob/ee0e026ae35bb899d295677dc4877a47e0188d00/D5/S3/Combinatorics/EdgeLabeling/DDMOGWeightedThreeSites/Threshold.lean\#L771-L783}{\texttt{Threshold.threeSites\_nine\_arc\_threshold}}
+shows why the order matters. For three nodes at least ten arcs are
+needed through order twelve. The minimum is ten at order twelve and
+nine from order thirteen onward.
+
+The declaration
+\href{https://github.com/the-omega-institute/trureturing/blob/ee0e026ae35bb899d295677dc4877a47e0188d00/D5/S3/Combinatorics/EdgeLabeling/DDMOGWeightedThreeSites/Scaled.lean}{\texttt{Scaled.scaled\_site\_counts}}
+proves the universal lower bound, attainment under \eqref{scale}
+(including $s=3$, $k\ge13$ at $n=3$), and the zero-node case with
+both graphs edgeless at all orders. The larger range for $s\ge5$
+has the written proof in Section~2. The accompanying integer calculations
+check examples by recomputing the weights after attachment.
+
+\begin{thebibliography}{9}
+\bibitem{AA}
+R.~Aceska, N.~Arcila-Maya, J.~Carlson, A.~Marr, M.~Parnes, K.~Ryan,
+H.~Schuerger and J.~F.~Vasquez,
+\emph{New Results on Difference Distance Magic Labelings} (2026).
+\href{https://arxiv.org/abs/2601.20492v1}{arXiv:2601.20492v1}.
+
+\bibitem{ALR}
+R.~Aceska, M.~Lort and A.~Ripperger,
+\emph{Ornaments and Difference Distance Magic Oriented Graphs} (2026).
+\href{https://arxiv.org/abs/2606.16001v3}{arXiv:2606.16001v3}.
+
+\bibitem{ALRW}
+R.~Aceska, M.~Lort, A.~Ripperger and Z.~Wilcher,
+\emph{Questions of minimality for DDMOGs and cycle ornaments} (2026).
+\href{https://arxiv.org/abs/2611.10196v1}{arXiv:2611.10196v1}.
+
+\bibitem{AC}
+K.~Altman, L.~Calzado, B.~Freyberg, P.~Kov\'a\v{r}, E.~Lewis, A.~Marr,
+L.~Ross and R.~Via, \emph{Difference distance magic oriented graphs},
+Res. Math. Sci. \textbf{11} (2024), 67.
+\href{https://doi.org/10.1007/s40687-024-00482-7}{doi:10.1007/s40687-024-00482-7}.
+
+\bibitem{MZ2}
+H.~Ma and W.~Zhang,
+\emph{Minimum lengths for two-node ornaments answering a question of Aceska, Lort, Ripperger and Wilcher} (2026).
+\href{https://zenodo.org/records/25502227}{doi:10.5281/zenodo.25502227}.
+
+\bibitem{MZ4}
+H.~Ma and W.~Zhang,
+\emph{Feasible lengths for the two-cycle, four-node ornament problem of Aceska, Lort, Ripperger and Wilcher} (2026).
+\href{https://zenodo.org/records/25503262}{doi:10.5281/zenodo.25503262}.
+
+\bibitem{MZ14}
+H.~Ma and W.~Zhang,
+\emph{When 24 arcs are sharp in the Aceska--Lort--Ripperger sparsity conjecture: an extension of the Aceska--Lort--Ripperger--Wilcher bound} (2026).
+\href{https://zenodo.org/records/25470564}{doi:10.5281/zenodo.25470564}.
+\bibitem{MZsquare}
+H.~Ma and W.~Zhang,
+\emph{Extending the cycle ornament minima of Aceska, Lort, Ripperger and Wilcher} (2026).
+\href{https://zenodo.org/records/25571757}{doi:10.5281/zenodo.25571757}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

@@ -1,0 +1,41 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:aceska-lort-ripperger-wilcher-scaled-site-counts:3:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "ee0e026ae35bb899d295677dc4877a47e0188d00",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/ee0e026ae35bb899d295677dc4877a47e0188d00/D5/S3/Combinatorics/EdgeLabeling/DDMOGWeightedThreeSites/Scaled.lean"
+      },
+      "lineage": "collected:aceska-lort-ripperger-wilcher-scaled-site-counts:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "aceska-lort-ripperger-wilcher-scaled-site-counts",
+      "scope": "in_scope",
+      "statement": "For positive integers $s,k$, every $k$-vertex ornament attached to\n$s$ nodes by an unshifted weighted sum has at least $3s$ internal arcs.\nWith the base order free, the minimum is $3s$ in each of the ranges\n\\[\n s=3,\\ k\\ge13 \\qquad\\text{or}\\qquad\n s\\ge5\\text{ odd},\\ k\\ge8s+2 \\qquad\\text{or}\\qquad\n s\\ge6\\text{ even},\\ k\\ge8s.\n\\]\nAn edgeless base suffices in every case.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Three internal arcs per node in unshifted ornaments (a partial answer to Aceska, Lort, Ripperger and Wilcher)",
+      "toolchain": null,
+      "version": 3,
+      "work": "aceska-lort-ripperger-wilcher-scaled-site-counts"
+    }
+  ]
+}
